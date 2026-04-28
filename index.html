@@ -28,258 +28,541 @@
             background: rgba(59, 130, 246, 0.1);
             color: #60a5fa;
         }
+        .hero-img-container {
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* ენების ლოგიკა */
+        html[lang="ka"] .en-text { display: none !important; }
+        html[lang="en"] .ka-text { display: none !important; }
+
+        /* გადამრთველის ფერები */
+        html[lang="ka"] .lang-btn-ka { background-color: rgba(59, 130, 246, 0.6); color: white; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        html[lang="ka"] .lang-btn-en { color: #94a3b8; background-color: transparent; }
+        
+        html[lang="en"] .lang-btn-en { background-color: rgba(59, 130, 246, 0.6); color: white; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        html[lang="en"] .lang-btn-ka { color: #94a3b8; background-color: transparent; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
 
-    <!-- Header / Navigation -->
-    <nav class="fixed top-0 w-full bg-slate-900/60 backdrop-blur-md z-[100] transition-all duration-300 border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-4 py-6">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-                <a href="#" class="text-2xl font-bold text-white tracking-tighter">ცირა ბარბაქაძე</a>
-                <div class="flex flex-wrap justify-center gap-1 md:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-300">
-                    <a href="#about" class="nav-link px-4 py-2 rounded-full border border-white/10 bg-white/5">ჩემ შესახებ</a>
-                    <a href="#academic" class="nav-link px-4 py-2 rounded-full border border-white/10 bg-white/5">აკადემიური გზა</a>
-                    <a href="#books" class="nav-link px-4 py-2 rounded-full border border-white/10 bg-white/5">წიგნები</a>
-                    <a href="#gallery" class="nav-link px-4 py-2 rounded-full border border-white/10 bg-white/5">გალერეა</a>
-                    <a href="#ai" class="nav-link px-4 py-2 rounded-full border border-white/10 bg-white/5">AI & მომავალი</a>
-                    <a href="#contact" class="nav-link px-4 py-2 rounded-full border border-white/10 bg-white/5">კონტაქტი</a>
+    <nav class="fixed top-0 w-full bg-slate-900/80 backdrop-blur-md z-[100] transition-all duration-300 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 py-4 md:py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <a href="#" class="text-2xl font-bold text-white tracking-tighter">
+                    <span class="ka-text">ცირა ბარბაქაძე</span>
+                    <span class="en-text">Tsira Barbakadze</span>
+                </a>
+                
+                <div class="flex flex-wrap justify-center items-center gap-1 md:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-300">
+                    <a href="#about" class="nav-link px-3 py-2 rounded-full border border-white/10 bg-white/5">
+                        <span class="ka-text">ჩემ შესახებ</span><span class="en-text">About Me</span>
+                    </a>
+                    <a href="#academic" class="nav-link px-3 py-2 rounded-full border border-white/10 bg-white/5">
+                        <span class="ka-text">აკადემიური გზა</span><span class="en-text">Academic Journey</span>
+                    </a>
+                    <a href="#books" class="nav-link px-3 py-2 rounded-full border border-white/10 bg-white/5">
+                        <span class="ka-text">წიგნები</span><span class="en-text">Books</span>
+                    </a>
+                    <a href="#gallery" class="nav-link px-3 py-2 rounded-full border border-white/10 bg-white/5">
+                        <span class="ka-text">გალერეა</span><span class="en-text">Gallery</span>
+                    </a>
+                    <a href="#ai" class="nav-link px-3 py-2 rounded-full border border-white/10 bg-white/5">
+                        <span class="ka-text">AI & მომავალი</span><span class="en-text">AI & Future</span>
+                    </a>
+                    <a href="#contact" class="nav-link px-3 py-2 rounded-full border border-white/10 bg-white/5">
+                        <span class="ka-text">კონტაქტი</span><span class="en-text">Contact</span>
+                    </a>
+                    
+                    <button onclick="toggleLanguage()" class="ml-2 flex items-center p-1 rounded-full border border-blue-400/30 bg-slate-800/80 backdrop-blur shadow-[0_0_15px_rgba(59,130,246,0.15)] hover:border-blue-400/60 transition-all cursor-pointer group">
+                        <span class="lang-btn-ka px-3 py-1.5 rounded-full text-[10px] sm:text-xs font-bold transition-all duration-300">KA</span>
+                        <span class="lang-btn-en px-3 py-1.5 rounded-full text-[10px] sm:text-xs font-bold transition-all duration-300">EN</span>
+                    </button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <header class="pt-48 pb-24 gradient-bg text-white overflow-hidden min-h-screen flex items-center">
         <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
             <div class="flex-1 space-y-8 text-center lg:text-left order-2 lg:order-1">
                 <div class="inline-block px-4 py-1.5 bg-blue-500/20 border border-blue-500/30 rounded-full text-blue-400 text-sm font-medium">
-                    მეცნიერებათა დოქტორი • პროფესორი
+                    <span class="ka-text">მეცნიერებათა დოქტორი • პროფესორი</span>
+                    <span class="en-text">Ph.D. in Philology • Professor</span>
                 </div>
                 <h2 class="text-4xl lg:text-7xl font-bold leading-tight">
-                    კომუნიკაცია აფართოებს <br> <span class="text-blue-400">ცნობიერების საზღვრებს</span>
+                    <span class="ka-text">კომუნიკაცია აფართოებს <br> <span class="text-blue-400">ცნობიერების საზღვრებს</span></span>
+                    <span class="en-text">Communication expands <br> <span class="text-blue-400">the boundaries of consciousness</span></span>
                 </h2>
-                <p class="text-xl text-slate-300 max-w-2xl leading-relaxed mx-auto lg:mx-0">
-                    ჩემი მისიაა მეცნიერებისა და ხელოვნების სინერგიით ცნობიერების ტრანსფორმაცია.
+                <p class="text-xl text-slate-300 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-light">
+                    <span class="ka-text">ჩემი მისიაა მეცნიერებისა და ხელოვნების სინერგიით ცნობიერების ტრანსფორმაცია.</span>
+                    <span class="en-text">My mission is the transformation of consciousness through the synergy of science and art.</span>
                 </p>
                 <div class="flex flex-wrap justify-center lg:justify-start gap-5 pt-4">
-                    <a href="#contact" class="bg-blue-600 hover:bg-blue-700 px-10 py-4 rounded-xl font-bold transition-all shadow-xl shadow-blue-900/40">დამიკავშირდით</a>
-                    <a href="#books" class="bg-white/10 hover:bg-white/20 border border-white/10 px-10 py-4 rounded-xl font-bold transition-all">ჩემი ნაშრომები</a>
+                    <a href="#contact" class="bg-blue-600 hover:bg-blue-700 px-10 py-4 rounded-xl font-bold transition-all shadow-xl shadow-blue-900/40">
+                        <span class="ka-text">დამიკავშირდით</span><span class="en-text">Contact Me</span>
+                    </a>
+                    <a href="#books" class="bg-white/10 hover:bg-white/20 border border-white/10 px-10 py-4 rounded-xl font-bold transition-all">
+                        <span class="ka-text">ჩემი ნაშრომები</span><span class="en-text">My Works</span>
+                    </a>
                 </div>
             </div>
             
-            <div class="relative group order-1 lg:order-2">
-                <div class="absolute -inset-4 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition duration-1000"></div>
-                <div class="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[520px] lg:h-[520px] rounded-3xl overflow-hidden shadow-2xl border-8 border-white/5 bg-slate-800">
+            <div class="hero-img-container order-1 lg:order-2">
+                <div class="absolute -inset-6 bg-gradient-to-r from-blue-600/30 to-cyan-400/30 rounded-[40px] blur-3xl opacity-30"></div>
+                <div class="relative w-80 h-80 sm:w-[450px] sm:h-[450px] lg:w-[550px] lg:h-[550px] rounded-[40px] overflow-hidden shadow-2xl border-[10px] border-white/5 bg-slate-800">
                     <img 
                         src="http://arilimag.ge/wp-content/uploads/2022/02/260855015_4978969662122624_826856542994797703_n-700x466.jpg" 
-                        alt="ცირა ბარბაქაძე" 
-                        class="w-full h-full object-cover grayscale-[10%] group-hover:grayscale-0 transition-all duration-700"
-                        onerror="this.src='https://ui-avatars.com/api/?name=Tsira+Barbakadze&background=1e293b&color=fff&size=512'"
+                        alt="Profile Photo" 
+                        class="w-full h-full object-cover grayscale-[5%] group-hover:grayscale-0 transition-all duration-700"
+                        onerror="this.src='https://ui-avatars.com/api/?name=Tsira+Barbakadze&background=1e293b&color=fff&size=600'"
                     >
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Professional Identity -->
     <section id="about" class="py-24 bg-white section-anchor">
         <div class="max-w-5xl mx-auto px-6">
-            <h3 class="text-3xl font-bold text-center mb-16 text-slate-900">პროფესიული იდენტობა</h3>
+            <h3 class="text-3xl font-bold text-center mb-16 text-slate-900">
+                <span class="ka-text">პროფესიული იდენტობა</span>
+                <span class="en-text">Professional Identity</span>
+            </h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                 <div class="text-center p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover">
                     <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                     </div>
-                    <h4 class="font-bold text-lg mb-2 text-slate-900">მეცნიერი</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">ფილოლოგიის მეცნიერებათა დოქტორი, სემიოტიკის კვლევითი ცენტრის დამფუძნებელი და მთავარი რედაქტორი.</p>
+                    <h4 class="font-bold text-lg mb-2 text-slate-900">
+                        <span class="ka-text">მეცნიერი</span><span class="en-text">Scientist</span>
+                    </h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <span class="ka-text">ფილოლოგიის მეცნიერებათა დოქტორი, სემიოტიკის კვლევითი ცენტრის დამფუძნებელი და მთავარი რედაქტორი.</span>
+                        <span class="en-text">Ph.D. in Philology, Founder and Editor-in-Chief of the Semiotics Research Center.</span>
+                    </p>
                 </div>
                 <div class="text-center p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover transition-all">
                     <div class="w-16 h-16 bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
                     </div>
-                    <h4 class="font-bold text-lg mb-2 text-slate-900">მწერალი</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">ავტორი მრავალი პოეტური კრებულისა. ტექსტები თარგმნილია 6-ზე მეტ ენაზე.</p>
+                    <h4 class="font-bold text-lg mb-2 text-slate-900">
+                        <span class="ka-text">მწერალი</span><span class="en-text">Writer</span>
+                    </h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <span class="ka-text">ავტორი მრავალი პოეტური კრებულისა. ტექსტები თარგმნილია 6-ზე მეტ ენაზე.</span>
+                        <span class="en-text">Author of numerous poetry collections. Works have been translated into over 6 languages.</span>
+                    </p>
                 </div>
                 <div class="text-center p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover transition-all">
                     <div class="w-16 h-16 bg-cyan-100 text-cyan-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
                     </div>
-                    <h4 class="font-bold text-lg mb-2 text-slate-900">AI მკვლევარი</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">ხელოვნური ინტელექტის კომუნიკაციური პარადიგმებისა და ციფრული ევოლუციის ექსპერტი.</p>
+                    <h4 class="font-bold text-lg mb-2 text-slate-900">
+                        <span class="ka-text">AI მკვლევარი</span><span class="en-text">AI Researcher</span>
+                    </h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <span class="ka-text">ხელოვნური ინტელექტის კომუნიკაციური პარადიგმებისა და ციფრული ევოლუციის ექსპერტი.</span>
+                        <span class="en-text">Expert in AI communication paradigms and digital evolution.</span>
+                    </p>
                 </div>
             </div>
+
+            <details class="group mt-16 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden transition-all duration-300">
+                <summary class="cursor-pointer p-6 md:p-8 font-bold text-lg text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors list-none bg-slate-50/50">
+                    <span class="flex items-center gap-4">
+                        <div class="p-2 bg-blue-100 text-blue-600 rounded-xl">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </div>
+                        <span class="ka-text text-xl">ცირა ბარბაქაძე - სრული CV</span>
+                        <span class="en-text text-xl">Tsira Barbakadze - Full CV</span>
+                    </span>
+                    <span class="transition-transform duration-300 group-open:rotate-180 bg-white p-2 rounded-full shadow-sm border border-slate-100">
+                        <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </span>
+                </summary>
+                
+                <div class="p-6 md:p-10 border-t border-slate-100 text-sm text-slate-600 space-y-10 bg-white max-h-[60vh] overflow-y-auto custom-scrollbar">
+                    <div>
+                        <h4 class="text-blue-600 font-bold text-lg mb-4 uppercase tracking-widest text-xs border-b border-slate-100 pb-2">
+                            <span class="ka-text">განათლება და სამეცნიერო ხარისხი</span>
+                            <span class="en-text">Education & Academic Degree</span>
+                        </h4>
+                        <ul class="space-y-4">
+                            <li class="flex gap-4"><span class="font-bold text-slate-800 min-w-[100px]">2004</span> 
+                                <div><span class="ka-text">ფილოლოგიის მეცნიერებათა დოქტორი (სულხან-საბა ორბელიანის სახ. უნივერსიტეტი / ენათმეცნიერების ინსტიტუტი)</span><span class="en-text">Doctor of Philological Sciences (Sulkhan-Saba Orbeliani University)</span></div>
+                            </li>
+                            <li class="flex gap-4"><span class="font-bold text-slate-800 min-w-[100px]">1997</span> 
+                                <div><span class="ka-text">ფილოლოგიის მეცნიერებათა კანდიდატი</span><span class="en-text">Candidate of Philological Sciences</span></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-blue-600 font-bold text-lg mb-4 uppercase tracking-widest text-xs border-b border-slate-100 pb-2">
+                            <span class="ka-text">სამუშაო გამოცდილება</span>
+                            <span class="en-text">Work Experience</span>
+                        </h4>
+                        <ul class="space-y-4">
+                            <li class="flex gap-4"><span class="font-bold text-slate-800 min-w-[100px]">2019 - დღემდე</span> 
+                                <div><span class="ka-text">ქართულ-ამერიკული უნივერსიტეტი (GAU) – მიწვეული პროფესორი</span><span class="en-text">Georgian-American University (GAU) – Professor</span></div>
+                            </li>
+                            <li class="flex gap-4"><span class="font-bold text-slate-800 min-w-[100px]">2006 - 2018</span> 
+                                <div><span class="ka-text">ილიას სახელმწიფო უნივერსიტეტი – სრული პროფესორი / სემიოტიკის კვლევითი ცენტრის დირექტორი</span><span class="en-text">Ilia State University – Full Professor / Director of Semiotics Research Center</span></div>
+                            </li>
+                            <li class="flex gap-4"><span class="font-bold text-slate-800 min-w-[100px]">1998 - 2003</span> 
+                                <div><span class="ka-text">თბილისის ჰუმანიტარული უნივერსიტეტი – რექტორი</span><span class="en-text">Tbilisi Humanitarian University – Rector</span></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-blue-600 font-bold text-lg mb-4 uppercase tracking-widest text-xs border-b border-slate-100 pb-2">
+                            <span class="ka-text">საერთაშორისო კონფერენციები და პროექტები</span>
+                            <span class="en-text">Conferences & Projects</span>
+                        </h4>
+                        <ul class="space-y-3 list-disc list-inside">
+                            <li><span class="ka-text">სემიოტიკის საერთაშორისო სამეცნიერო კონფერენციების ციკლი (I-XIII კონფერენცია)</span><span class="en-text">Semiotics International Scientific Conferences (I-XIII)</span></li>
+                            <li><span class="ka-text">საერთაშორისო სიმპოზიუმი "თურქულ-ქართული კულტურული ურთიერთობები" (2023)</span><span class="en-text">International Symposium "Turkish-Georgian Cultural Relations" (2023)</span></li>
+                            <li><span class="ka-text">ხელოვნური ინტელექტი განათლებაში - გამოწვევები და პერსპექტივა (2024)</span><span class="en-text">AI in Education - Challenges and Perspectives (2024)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
         </div>
     </section>
 
-    <!-- Academic Journey -->
     <section id="academic" class="py-24 bg-slate-50 section-anchor">
         <div class="max-w-6xl mx-auto px-6">
-            <h3 class="text-3xl font-bold text-center mb-16 text-slate-900">აკადემიური და ადმინისტრაციული გზა</h3>
+            <h3 class="text-3xl font-bold text-center mb-16 text-slate-900">
+                <span class="ka-text">აკადემიური და ადმინისტრაციული გზა</span>
+                <span class="en-text">Academic and Administrative Journey</span>
+            </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-white p-8 rounded-3xl shadow-sm border-l-8 border-blue-600 card-hover">
-                    <span class="text-blue-600 font-bold text-sm">2019 - დღემდე</span>
-                    <h4 class="text-xl font-bold text-slate-900 mt-1">ქართულ-ამერიკული უნივერსიტეტი (GAU)</h4>
-                    <p class="text-slate-600 italic">პროფესორი</p>
+                    <span class="text-blue-600 font-bold text-sm">
+                        <span class="ka-text">2019 - დღემდე</span><span class="en-text">2019 - Present</span>
+                    </span>
+                    <h4 class="text-xl font-bold text-slate-900 mt-1">
+                        <span class="ka-text">ქართულ-ამერიკული უნივერსიტეტი (GAU)</span>
+                        <span class="en-text">Georgian-American University (GAU)</span>
+                    </h4>
+                    <p class="text-slate-600 italic">
+                        <span class="ka-text">პროფესორი</span><span class="en-text">Professor</span>
+                    </p>
                 </div>
                 <div class="bg-white p-8 rounded-3xl shadow-sm border-l-8 border-slate-400 card-hover">
                     <span class="text-slate-500 font-bold text-sm">2006 - 2018</span>
-                    <h4 class="text-xl font-bold text-slate-900 mt-1">ილიას სახელმწიფო უნივერსიტეტი</h4>
-                    <p class="text-slate-600 italic">სრული პროფესორი / დეკანი (2006-2007)</p>
+                    <h4 class="text-xl font-bold text-slate-900 mt-1">
+                        <span class="ka-text">ილიას სახელმწიფო უნივერსიტეტი</span><span class="en-text">Ilia State University</span>
+                    </h4>
+                    <p class="text-slate-600 italic">
+                        <span class="ka-text">სრული პროფესორი / დეკანი (2006-2007)</span><span class="en-text">Full Professor / Dean (2006-2007)</span>
+                    </p>
                 </div>
                 <div class="bg-white p-8 rounded-3xl shadow-sm border-l-8 border-slate-300 card-hover">
                     <span class="text-slate-400 font-bold text-sm">2003 - 2006</span>
-                    <h4 class="text-xl font-bold text-slate-900 mt-1">სულხან-საბა ორბელიანის სახ. უნივერსიტეტი</h4>
-                    <p class="text-slate-600 italic">პროფესორი / დეკანი</p>
+                    <h4 class="text-xl font-bold text-slate-900 mt-1">
+                        <span class="ka-text">სულხან-საბა ორბელიანის სახ. უნივერსიტეტი</span><span class="en-text">Sulkhan-Saba Orbeliani State University</span>
+                    </h4>
+                    <p class="text-slate-600 italic">
+                        <span class="ka-text">პროფესორი / დეკანი</span><span class="en-text">Professor / Dean</span>
+                    </p>
                 </div>
                 <div class="bg-white p-8 rounded-3xl shadow-sm border-l-8 border-slate-900 card-hover">
                     <span class="text-slate-900 font-bold text-sm">1998 - 2003</span>
-                    <h4 class="text-xl font-bold text-slate-900 mt-1">თბილისის ჰუმანიტარული უნივერსიტეტი</h4>
-                    <p class="text-slate-600 italic">რექტორი</p>
+                    <h4 class="text-xl font-bold text-slate-900 mt-1">
+                        <span class="ka-text">თბილისის ჰუმანიტარული უნივერსიტეტი</span><span class="en-text">Tbilisi Humanitarian University</span>
+                    </h4>
+                    <p class="text-slate-600 italic">
+                        <span class="ka-text">რექტორი</span><span class="en-text">Rector</span>
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Bibliography -->
     <section id="books" class="py-24 bg-white section-anchor">
         <div class="max-w-7xl mx-auto px-6">
-            <h3 class="text-3xl font-bold text-center mb-16 text-slate-900">ბიბლიოგრაფია</h3>
+            <h3 class="text-3xl font-bold text-center mb-16 text-slate-900">
+                <span class="ka-text">ბიბლიოგრაფია</span><span class="en-text">Bibliography</span>
+            </h3>
+            
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover">
-                    <span class="text-xs font-bold text-blue-500">2022</span>
-                    <h5 class="font-bold mt-2">გზავნილები მასწავლებლებისთვის</h5>
-                    <p class="text-xs text-slate-600 mt-2">სტატიების კრებული განათლების ახალ სემიოტიკურ მოდელებზე.</p>
+                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-blue-500 tracking-widest uppercase">
+                            <span class="ka-text">სამეცნიერო</span><span class="en-text">Scientific</span>
+                        </span>
+                        <h5 class="font-bold mt-2 text-slate-900">
+                            <span class="ka-text">გზავნილები მასწავლებლებისთვის (2022)</span><span class="en-text">Messages for Teachers (2022)</span>
+                        </h5>
+                        <p class="text-xs text-slate-600 mt-2 mb-4">
+                            <span class="ka-text">განათლების ახალ სემიოტიკურ მოდელებზე ორიენტირებული კვლევა.</span><span class="en-text">Research oriented on new semiotic models of education.</span>
+                        </p>
+                    </div>
+                    <a href="gzavnilebi.pdf" target="_blank" class="inline-flex items-center gap-2 text-blue-500 hover:text-blue-700 font-bold text-xs uppercase transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span class="ka-text">წაკითხვა (PDF)</span><span class="en-text">Read (PDF)</span>
+                    </a>
                 </div>
-                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover">
-                    <span class="text-xs font-bold text-blue-500">2022</span>
-                    <h5 class="font-bold mt-2">ქალაქში - ქალაქი</h5>
-                    <p class="text-xs text-slate-600 mt-2">ახალი ცნობიერების დაბადება ურბანულ სივრცეში.</p>
+                
+                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-blue-500 tracking-widest uppercase">
+                            <span class="ka-text">სამეცნიერო</span><span class="en-text">Scientific</span>
+                        </span>
+                        <h5 class="font-bold mt-2 text-slate-900">
+                            <span class="ka-text">ქალაქში - ქალაქი (2022)</span><span class="en-text">City within a City (2022)</span>
+                        </h5>
+                        <p class="text-xs text-slate-600 mt-2 mb-4">
+                            <span class="ka-text">ახალი ცნობიერების დაბადება ურბანულ სივრცეში.</span><span class="en-text">The birth of a new consciousness in urban space.</span>
+                        </p>
+                    </div>
+                    <a href="qalaqshi.pdf" target="_blank" class="inline-flex items-center gap-2 text-blue-500 hover:text-blue-700 font-bold text-xs uppercase transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span class="ka-text">წაკითხვა (PDF)</span><span class="en-text">Read (PDF)</span>
+                    </a>
                 </div>
-                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover">
-                    <span class="text-xs font-bold text-blue-500">2017</span>
-                    <h5 class="font-bold mt-2">სემიოტიკური წარ(მო)დგენა</h5>
-                    <p class="text-xs text-slate-600 mt-2">ფუნდამენტური ნაშრომი სემიოტიკური კვლევების შესახებ.</p>
+
+                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-blue-500 tracking-widest uppercase">
+                            <span class="ka-text">სამეცნიერო</span><span class="en-text">Scientific</span>
+                        </span>
+                        <h5 class="font-bold mt-2 text-slate-900">
+                            <span class="ka-text">სემიოტიკური წარ(მო)დგენა (2017)</span><span class="en-text">Semiotic Repre(sen)tation (2017)</span>
+                        </h5>
+                        <p class="text-xs text-slate-600 mt-2 mb-4">
+                            <span class="ka-text">სემიოტიკური კვლევების ფუნდამენტური ნაშრომი.</span><span class="en-text">Fundamental work on semiotic studies.</span>
+                        </p>
+                    </div>
+                    <a href="tsarmodgena.pdf" target="_blank" class="inline-flex items-center gap-2 text-blue-500 hover:text-blue-700 font-bold text-xs uppercase transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span class="ka-text">წაკითხვა (PDF)</span><span class="en-text">Read (PDF)</span>
+                    </a>
                 </div>
-                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover">
-                    <span class="text-xs font-bold text-blue-500">2017</span>
-                    <h5 class="font-bold mt-2">სიყვარულის მეტაფორები</h5>
-                    <p class="text-xs text-slate-600 mt-2">კონცეპტუალური მეტაფორების ანალიზი კულტურაში.</p>
+
+                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-blue-500 tracking-widest uppercase">
+                            <span class="ka-text">სამეცნიერო</span><span class="en-text">Scientific</span>
+                        </span>
+                        <h5 class="font-bold mt-2 text-slate-900">
+                            <span class="ka-text">სიყვარულის მეტაფორები (2017)</span><span class="en-text">Metaphors of Love (2017)</span>
+                        </h5>
+                        <p class="text-xs text-slate-600 mt-2 mb-4">
+                            <span class="ka-text">კონცეპტუალური მეტაფორების ანალიზი ენასა და კულტურაში.</span><span class="en-text">Analysis of conceptual metaphors.</span>
+                        </p>
+                    </div>
+                    <a href="metaphorebi.pdf" target="_blank" class="inline-flex items-center gap-2 text-blue-500 hover:text-blue-700 font-bold text-xs uppercase transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span class="ka-text">წაკითხვა (PDF)</span><span class="en-text">Read (PDF)</span>
+                    </a>
                 </div>
-                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover">
-                    <span class="text-xs font-bold text-blue-500">2009</span>
-                    <h5 class="font-bold mt-2">პოეზიის სემიოტიკა</h5>
-                    <p class="text-xs text-slate-600 mt-2">პოეტური ტექსტის სტრუქტურა და ნიშანთა სისტემა.</p>
+
+                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-blue-500 tracking-widest uppercase">
+                            <span class="ka-text">სამეცნიერო</span><span class="en-text">Scientific</span>
+                        </span>
+                        <h5 class="font-bold mt-2 text-slate-900">
+                            <span class="ka-text">პოეზიის სემიოტიკა (2009)</span><span class="en-text">Semiotics of Poetry (2009)</span>
+                        </h5>
+                        <p class="text-xs text-slate-600 mt-2 mb-4">
+                            <span class="ka-text">პოეტური ტექსტის სტრუქტურისა და ნიშანთა სისტემის კვლევა.</span><span class="en-text">Research on the structure of poetic texts.</span>
+                        </p>
+                    </div>
+                    <a href="poeziis_semiotika.pdf" target="_blank" class="inline-flex items-center gap-2 text-blue-500 hover:text-blue-700 font-bold text-xs uppercase transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span class="ka-text">წაკითხვა (PDF)</span><span class="en-text">Read (PDF)</span>
+                    </a>
                 </div>
-                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover">
-                    <span class="text-xs font-bold text-blue-500">2003</span>
-                    <h5 class="font-bold mt-2">ქართული მჭევრმეტყველება</h5>
-                    <p class="text-xs text-slate-600 mt-2">რიტორიკა და პრაგმატიკული ასპექტები.</p>
+
+                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100 card-hover flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-blue-500 tracking-widest uppercase">
+                            <span class="ka-text">სამეცნიერო</span><span class="en-text">Scientific</span>
+                        </span>
+                        <h5 class="font-bold mt-2 text-slate-900">
+                            <span class="ka-text">ქართული მჭევრმეტყველება (2003)</span><span class="en-text">Georgian Eloquence (2003)</span>
+                        </h5>
+                        <p class="text-xs text-slate-600 mt-2 mb-4">
+                            <span class="ka-text">მჭევრმეტყველების პრაგმატიკული ასპექტების მონოგრაფია.</span><span class="en-text">Monograph on the pragmatic aspects.</span>
+                        </p>
+                    </div>
+                    <a href="mchevrhmetkveleba.pdf" target="_blank" class="inline-flex items-center gap-2 text-blue-500 hover:text-blue-700 font-bold text-xs uppercase transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span class="ka-text">წაკითხვა (PDF)</span><span class="en-text">Read (PDF)</span>
+                    </a>
                 </div>
             </div>
             
-            <!-- Poetic List -->
-            <div class="p-10 bg-blue-50 rounded-3xl border border-blue-100">
-                <h4 class="text-xl font-bold text-pink-600 mb-6 flex items-center gap-3">
+            <div class="p-10 bg-blue-50 rounded-[40px] border border-blue-100 shadow-inner">
+                <h4 class="text-xl font-bold text-pink-600 mb-8 flex items-center gap-3">
                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
-                    პოეტური კრებულები
+                    <span class="ka-text">პოეტური კრებულები (ჩამოსატვირთად დააწკაპუნეთ)</span>
+                    <span class="en-text">Poetry Collections (Click to Read)</span>
                 </h4>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-sm font-medium text-slate-700">
-                    <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-100">• „ტკივილიდან რწმენამდე“</div>
-                    <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-100">• „გამოაღეთ სარკმელი“</div>
-                    <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-100">• „დუმილის ა(მ)ბები“</div>
-                    <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-100">• „უცხოქალაქი“</div>
-                    <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-100">• „დღე-სასწაული“</div>
-                    <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-100">• „ყველაფერი (თ)ამაშია“</div>
-                    <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-100">• „მე ვხატავ შეუძლებელს“</div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-sm font-medium text-slate-700">
+                    
+                    <a href="tkivili.pdf" target="_blank" class="p-4 bg-white rounded-2xl shadow-sm border border-slate-10 flex justify-between items-center group hover:border-pink-300 hover:shadow-md transition-all">
+                        <span class="truncate"><span class="ka-text">„ტკივილიდან რწმენამდე“</span><span class="en-text">"From Pain to Faith"</span></span>
+                        <svg class="w-4 h-4 text-pink-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    
+                    <a href="sarkmeli.pdf" target="_blank" class="p-4 bg-white rounded-2xl shadow-sm border border-slate-10 flex justify-between items-center group hover:border-pink-300 hover:shadow-md transition-all">
+                        <span class="truncate"><span class="ka-text">„გამოაღეთ სარკმელი“</span><span class="en-text">"Open the Window"</span></span>
+                        <svg class="w-4 h-4 text-pink-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    
+                    <a href="dumili.pdf" target="_blank" class="p-4 bg-white rounded-2xl shadow-sm border border-slate-10 flex justify-between items-center group hover:border-pink-300 hover:shadow-md transition-all">
+                        <span class="truncate"><span class="ka-text">„დუმილის ა(მ)ბები“</span><span class="en-text">"Stories of Silence"</span></span>
+                        <svg class="w-4 h-4 text-pink-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    
+                    <a href="uckhokalaqi.pdf" target="_blank" class="p-4 bg-white rounded-2xl shadow-sm border border-slate-10 flex justify-between items-center group hover:border-pink-300 hover:shadow-md transition-all">
+                        <span class="truncate"><span class="ka-text">„უცხოქალაქი“</span><span class="en-text">"Alien City"</span></span>
+                        <svg class="w-4 h-4 text-pink-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    
+                    <a href="dghesastsauli.pdf" target="_blank" class="p-4 bg-white rounded-2xl shadow-sm border border-slate-10 flex justify-between items-center group hover:border-pink-300 hover:shadow-md transition-all">
+                        <span class="truncate"><span class="ka-text">„დღე-სასწაული“</span><span class="en-text">"Day-Miracle"</span></span>
+                        <svg class="w-4 h-4 text-pink-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    
+                    <a href="tamashia.pdf" target="_blank" class="p-4 bg-white rounded-2xl shadow-sm border border-slate-10 flex justify-between items-center group hover:border-pink-300 hover:shadow-md transition-all">
+                        <span class="truncate"><span class="ka-text">„ყველაფერი (თ)ამაშია“</span><span class="en-text">"Everything is a Game"</span></span>
+                        <svg class="w-4 h-4 text-pink-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    
+                    <a href="me_vkhatav.pdf" target="_blank" class="p-4 bg-pink-50 rounded-2xl shadow-sm border border-pink-100 flex justify-between items-center group hover:border-pink-400 hover:shadow-md transition-all">
+                        <span class="truncate font-bold text-pink-700"><span class="ka-text">„მე ვხატავ შეუძლებელს“</span><span class="en-text">"I Paint the Impossible"</span></span>
+                        <svg class="w-4 h-4 text-pink-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Gallery Section -->
     <section id="gallery" class="py-24 bg-slate-100 section-anchor">
         <div class="max-w-7xl mx-auto px-6">
-            <h3 class="text-3xl font-bold text-center mb-4 text-slate-900">ვიზუალური არქივი</h3>
-            <p class="text-center text-slate-500 mb-16">აკადემიური და შემოქმედებითი ცხოვრების ფრაგმენტები</p>
+            <h3 class="text-3xl font-bold text-center mb-4 text-slate-900">
+                <span class="ka-text">ვიზუალური არქივი</span><span class="en-text">Visual Archive</span>
+            </h3>
+            <p class="text-center text-slate-500 mb-16">
+                <span class="ka-text">აკადემიური და შემოქმედებითი ცხოვრების ფრაგმენტები</span>
+                <span class="en-text">Fragments of academic and creative life</span>
+            </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="group relative overflow-hidden rounded-3xl shadow-sm h-80 card-hover bg-white">
-                    <img src="https://scontent.ftbs5-2.fna.fbcdn.net/v/t39.30808-6/666043276_26999106249682316_8380669668709453876_n.jpg?stp=cp6_dst-jpegr_tt6&_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_ohc=QdBB8EI5NXIQ7kNvwGmUbcJ&_nc_oc=AdqV5MOyWUdmLiKx2Ua2iStKlNAkQjQ4ijGAu35gkUBbpPMn3FUe8ldX9DV4_yBBXKs&_nc_zt=23&se=-1&_nc_ht=scontent.ftbs5-2.fna&_nc_gid=vkNX2ElVqGYygtH7NIN8Hg&_nc_ss=7b2a8&oh=00_Af0-j1clv7EF0XgWGzfXstD0M7BrxsANXx4Ip4IUHdXLQA&oe=69F25EBE" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span class="text-white font-medium">სამეცნიერო დიალოგი</span>
+                <div class="group relative overflow-hidden rounded-[30px] shadow-sm h-80 card-hover bg-white">
+                    <img src="https://scontent.ftbs5-2.fna.fbcdn.net/v/t39.30808-6/666043276_26999106249682316_8380669668709453876_n.jpg?stp=cp6_dst-jpegr_tt6&_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_ohc=QdBB8EI5NXIQ7kNvwGmUbcJ&_nc_oc=AdqV5MOyWUdmLiKx2Ua2iStKlNAkQjQ4ijGAu35gkUBbpPMn3FUe8ldX9DV4_yBBXKs&_nc_zt=23&se=-1&_nc_ht=scontent.ftbs5-2.fna&_nc_gid=vkNX2ElVqGYygtH7NIN8Hg&_nc_ss=7b2a8&oh=00_Af0-j1clv7EF0XgWGzfXstD0M7BrxsANXx4Ip4IUHdXLQA&oe=69F25EBE" alt="Gallery Image" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-white font-medium"><span class="ka-text">სამეცნიერო დიალოგი</span><span class="en-text">Scientific Dialogue</span></span>
                     </div>
                 </div>
-                <div class="group relative overflow-hidden rounded-3xl shadow-sm h-80 card-hover bg-white">
-                    <img src="https://scontent.ftbs5-3.fna.fbcdn.net/v/t39.30808-6/674767432_27202493856010220_3054144396699145371_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_ohc=9KJT8GPOB9sQ7kNvwFL2GSO&_nc_oc=AdomOf5aLYcngdcFUHffG8pjjd_EWOXSjyF5GmdgVyqgCDuI0ocYWfcnfA2pM4k1qjQ&_nc_zt=23&_nc_ht=scontent.ftbs5-3.fna&_nc_gid=4SzMlLliuV5YYZ5pyAxhaw&_nc_ss=7b2a8&oh=00_Af2-5jKKrnLekjJiGmbw2VafwMnp9HM4Fyzev4UzO7ZuMQ&oe=69F26F96" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span class="text-white font-medium">კვლევის პროცესი</span>
+                <div class="group relative overflow-hidden rounded-[30px] shadow-sm h-80 card-hover bg-white">
+                    <img src="https://scontent.ftbs5-3.fna.fbcdn.net/v/t39.30808-6/674767432_27202493856010220_3054144396699145371_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_ohc=9KJT8GPOB9sQ7kNvwFL2GSO&_nc_oc=AdomOf5aLYcngdcFUHffG8pjjd_EWOXSjyF5GmdgVyqgCDuI0ocYWfcnfA2pM4k1qjQ&_nc_zt=23&_nc_ht=scontent.ftbs5-3.fna&_nc_gid=4SzMlLliuV5YYZ5pyAxhaw&_nc_ss=7b2a8&oh=00_Af2-5jKKrnLekjJiGmbw2VafwMnp9HM4Fyzev4UzO7ZuMQ&oe=69F26F96" alt="Gallery Image" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-white font-medium"><span class="ka-text">კვლევის პროცესი</span><span class="en-text">Research Process</span></span>
                     </div>
                 </div>
-                <div class="group relative overflow-hidden rounded-3xl shadow-sm h-80 card-hover bg-white">
-                    <img src="http://arilimag.ge/wp-content/uploads/2022/02/260855015_4978969662122624_826856542994797703_n-700x466.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span class="text-white font-medium">შემოქმედებითი სინერგია</span>
+                <div class="group relative overflow-hidden rounded-[30px] shadow-sm h-80 card-hover bg-white">
+                    <img src="http://arilimag.ge/wp-content/uploads/2022/02/260855015_4978969662122624_826856542994797703_n-700x466.jpg" alt="Gallery Image" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-white font-medium"><span class="ka-text">შემოქმედებითი სინერგია</span><span class="en-text">Creative Synergy</span></span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- AI & Future Section -->
     <section id="ai" class="py-24 bg-slate-900 text-white section-anchor">
         <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
             <div class="lg:w-1/2 space-y-6">
-                <h3 class="text-4xl font-bold">ხელოვნური ინტელექტი <br> და მომავლის კომუნიკაცია</h3>
-                <p class="text-slate-400 text-lg leading-relaxed">ჩემი კვლევები ფოკუსირებულია AI-სთან დიალოგზე და იმაზე, თუ როგორ ცვლიან ჩატბოტები სწავლის ფორმებს.</p>
+                <h3 class="text-4xl font-bold text-blue-400 uppercase tracking-tighter">
+                    <span class="ka-text">ხელოვნური ინტელექტი</span><span class="en-text">Artificial Intelligence</span>
+                </h3>
+                <h4 class="text-2xl font-bold">
+                    <span class="ka-text">კომუნიკაციის მეტამორფოზა</span><span class="en-text">Metamorphosis of Communication</span>
+                </h4>
+                <p class="text-slate-400 text-lg leading-relaxed font-light">
+                    <span class="ka-text">ჩემი კვლევები ფოკუსირებულია AI-სთან დიალოგზე და იმაზე, თუ როგორ ცვლიან ჩატბოტები სწავლისა და შემეცნების ფორმებს.</span>
+                    <span class="en-text">My research focuses on dialogue with AI and how chatbots are transforming the forms of learning and cognition.</span>
+                </p>
                 <div class="space-y-4">
-                    <div class="p-4 bg-slate-800 rounded-2xl border border-slate-700 text-blue-400 font-bold">AI ჩატბოტების ეფექტური კომუნიკაცია</div>
-                    <div class="p-4 bg-slate-800 rounded-2xl border border-slate-700 text-blue-400 font-bold">ხელოვნური ინტელექტი და ლიტერატურა</div>
+                    <div class="p-4 bg-slate-800/50 rounded-2xl border border-slate-700 text-blue-400 font-bold hover:bg-slate-800 transition">
+                        <span class="ka-text">AI ჩატბოტების ეფექტური კომუნიკაცია</span><span class="en-text">Effective Communication with AI Chatbots</span>
+                    </div>
+                    <div class="p-4 bg-slate-800/50 rounded-2xl border border-slate-700 text-blue-400 font-bold hover:bg-slate-800 transition">
+                        <span class="ka-text">ხელოვნური ინტელექტი და ლიტერატურა</span><span class="en-text">Artificial Intelligence and Literature</span>
+                    </div>
                 </div>
             </div>
-            <div class="lg:w-1/2 bg-slate-800 p-10 rounded-3xl border border-slate-700">
-                <h4 class="text-xl font-bold mb-6 text-blue-300">ბოლოდროინდელი კვლევები</h4>
-                <ul class="space-y-3 text-sm text-slate-300">
-                    <li>• AI ჩატბოტები და მეტაფორული „ბლენდინგი“</li>
-                    <li>• რატომ ემართება ChatGPT-ს ჰალუცინაცია?</li>
-                    <li>• აზროვნების დიზაინერები ციფრულ სამყაროში</li>
+            <div class="lg:w-1/2 bg-slate-800 p-10 rounded-[40px] border border-slate-700 shadow-2xl">
+                <h4 class="text-xl font-bold mb-6 text-blue-300 uppercase tracking-widest">
+                    <span class="ka-text">ბოლოდროინდელი კვლევები</span><span class="en-text">Recent Research</span>
+                </h4>
+                <ul class="space-y-4 text-sm text-slate-300">
+                    <li class="flex items-start gap-3"><span class="text-blue-500 mt-1">•</span> <span class="ka-text">AI ჩატბოტები და მეტაფორული „ბლენდინგი“</span><span class="en-text">AI Chatbots and Metaphorical "Blending"</span></li>
+                    <li class="flex items-start gap-3"><span class="text-blue-500 mt-1">•</span> <span class="ka-text">რატომ ემართება ChatGPT-ს ჰალუცინაცია?</span><span class="en-text">Why does ChatGPT Hallucinate?</span></li>
+                    <li class="flex items-start gap-3"><span class="text-blue-500 mt-1">•</span> <span class="ka-text">აზროვნების დიზაინერები ციფრულ სამყაროში</span><span class="en-text">Designers of Thought in the Digital World</span></li>
                 </ul>
-                <a href="http://bit.ly/2Gyo7l6" target="_blank" class="inline-block mt-8 text-blue-400 font-bold hover:underline">სრული არქივი mastsavlebeli.ge-ზე →</a>
+                <a href="http://bit.ly/2Gyo7l6" target="_blank" class="inline-block mt-8 text-blue-400 font-bold hover:text-blue-300 transition-all underline decoration-blue-500/30 underline-offset-8">
+                    <span class="ka-text">სრული არქივი mastsavlebeli.ge-ზე →</span><span class="en-text">Full archive on mastsavlebeli.ge →</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
     <section id="contact" class="py-24 bg-white section-anchor">
         <div class="max-w-4xl mx-auto px-6">
-            <div class="bg-slate-50 rounded-3xl shadow-2xl overflow-hidden border border-slate-100 flex flex-col md:flex-row">
+            <div class="bg-slate-50 rounded-[40px] shadow-2xl overflow-hidden border border-slate-100 flex flex-col md:flex-row">
                 <div class="p-12 md:w-1/2 gradient-bg text-white">
-                    <h3 class="text-3xl font-bold mb-8">დამიკავშირდით</h3>
+                    <h3 class="text-3xl font-bold mb-8">
+                        <span class="ka-text">დამიკავშირდით</span><span class="en-text">Contact Me</span>
+                    </h3>
                     <div class="space-y-6 text-sm">
                         <div class="flex items-center gap-4">
-                            <span class="text-blue-400 font-bold w-16 text-xs uppercase">Email:</span>
-                            <span>tsirabarbakadze@gau.edu.ge</span>
+                            <span class="text-blue-400 font-bold w-16 text-[10px] uppercase">Email:</span>
+                            <span class="font-light">tsirabarbakadze@gau.edu.ge</span>
                         </div>
                         <div class="flex items-center gap-4">
-                            <span class="text-blue-400 font-bold w-16 text-xs uppercase">Phone:</span>
-                            <span>+995 577 23 14 43</span>
+                            <span class="text-blue-400 font-bold w-16 text-[10px] uppercase">Phone:</span>
+                            <span class="font-light">+995 577 23 14 43</span>
                         </div>
                         <div class="flex items-center gap-4">
-                            <span class="text-blue-400 font-bold w-16 text-xs uppercase">Address:</span>
-                            <span>თბილისი, ონაშვილის ქ.#9</span>
+                            <span class="text-blue-400 font-bold w-16 text-[10px] uppercase">Location:</span>
+                            <span class="font-light">
+                                <span class="ka-text">თბილისი, ონაშვილის ქ.#9</span><span class="en-text">9 Onashvili St., Tbilisi</span>
+                            </span>
                         </div>
                     </div>
                 </div>
-                <div class="p-12 md:w-1/2 flex items-center justify-center italic text-slate-500 text-lg text-center leading-relaxed font-light">
-                    „კომუნიკაცია აფართოებს ცნობიერების საზღვრებს.“
+                <div class="p-12 md:w-1/2 flex items-center justify-center italic text-slate-400 text-xl text-center leading-relaxed font-light px-10">
+                    <span class="ka-text">„კომუნიკაცია აფართოებს ცნობიერების საზღვრებს.“</span>
+                    <span class="en-text">"Communication expands the boundaries of consciousness."</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="py-12 bg-slate-50 border-t border-slate-200 text-center text-slate-400 text-[10px] tracking-widest uppercase">
-        © 2024 ცირა ბარბაქაძე • Argus Digital Partner
+        © 2024 <span class="ka-text">ცირა ბარბაქაძე</span><span class="en-text">Tsira Barbakadze</span> • Argus Digital Partner
     </footer>
 
+    <script>
+        function toggleLanguage() {
+            const htmlTag = document.documentElement;
+            if (htmlTag.lang === 'ka') {
+                htmlTag.lang = 'en';
+                document.title = "Tsira Barbakadze - Portfolio";
+            } else {
+                htmlTag.lang = 'ka';
+                document.title = "ცირა ბარბაქაძე - პორტფოლიო";
+            }
+        }
+    </script>
 </body>
 </html>
